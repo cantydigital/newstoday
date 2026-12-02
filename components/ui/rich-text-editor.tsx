@@ -64,6 +64,8 @@ export default function RichTextEditor({
         openOnClick: false,
         HTMLAttributes: {
           class: 'text-primary underline',
+          // Override Tiptap's default "noopener noreferrer nofollow": links are dofollow.
+          rel: 'noopener noreferrer',
         },
       }),
     ],

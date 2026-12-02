@@ -1,4 +1,5 @@
 import sanitizeHtmlLib from "sanitize-html"
+import { makeRelDofollow } from "./html-utils"
 
 /**
  * Strict allowlist sanitizer for user-submitted rich text (Tiptap output).
@@ -48,6 +49,14 @@ export function sanitizeHtml(html: string | null | undefined): string {
     allowedSchemes: ["https", "http", "mailto", "tel"],
     allowedSchemesByTag: {
       img: ["https", "http"],
+    },
+    // Press release links are dofollow: strip nofollow/ugc/sponsored.
+    transformTags: {
+      a: (tagName, attribs) => {
+        const { rel, ...rest } = attribs
+        const kept = makeRelDofollow(rel)
+        return { tagName, attribs: kept ? { ...rest, rel: kept } : rest }
+      },
     },
   })
 }

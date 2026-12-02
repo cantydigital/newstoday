@@ -47,6 +47,31 @@ export function truncateHtml(html: string, maxLength: number = 150): string {
   return truncated + '...'
 }
 
+const LINK_POLICY_TOKENS = new Set(['nofollow', 'ugc', 'sponsored'])
+
+/**
+ * Removes nofollow/ugc/sponsored from a rel value so the link passes equity.
+ * Returns undefined when nothing is left.
+ */
+export function makeRelDofollow(rel: string | undefined): string | undefined {
+  if (!rel) return undefined
+  const kept = rel.split(/\s+/).filter((t) => t && !LINK_POLICY_TOKENS.has(t.toLowerCase()))
+  return kept.length ? kept.join(' ') : undefined
+}
+
+/**
+ * Makes every link in an HTML string dofollow by rewriting its rel attribute.
+ * Used at render time so content stored before the dofollow change is covered.
+ */
+export function makeLinksDofollow(html: string): string {
+  return html.replace(/<a\b[^>]*>/gi, (tag) =>
+    tag.replace(/\srel\s*=\s*(["'])(.*?)\1/i, (_m, _q, value: string) => {
+      const rel = makeRelDofollow(value)
+      return rel ? ` rel="${rel}"` : ''
+    })
+  )
+}
+
 /**
  * Checks if content contains HTML tags
  */

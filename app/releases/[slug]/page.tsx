@@ -10,6 +10,7 @@ import { getPressReleaseBySlug, getRecentPressReleases } from "@/lib/press-relea
 import Header from "@/components/layout/header"
 import Footer from "@/components/layout/footer"
 import HtmlContent from "@/components/ui/html-content"
+import { makeLinksDofollow } from "@/lib/html-utils"
 import { generatePressReleaseStructuredData } from "@/lib/seo-utils"
 import type { Metadata } from "next"
 
@@ -183,7 +184,7 @@ export default async function PressReleasePage({ params }: PressReleasePageProps
               {/* Content */}
               <div className="mb-12">
                 <HtmlContent 
-                  content={release.content}
+                  content={makeLinksDofollow(release.content)}
                   className="prose-lg"
                 />
               </div>
