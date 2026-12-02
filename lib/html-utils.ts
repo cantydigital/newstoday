@@ -47,11 +47,14 @@ export function truncateHtml(html: string, maxLength: number = 150): string {
   return truncated + '...'
 }
 
-const LINK_POLICY_TOKENS = new Set(['nofollow', 'ugc', 'sponsored'])
+// nofollow/ugc/sponsored stop the link passing equity; noreferrer hides
+// newstoday.au as the referrer in the destination site's analytics.
+const LINK_POLICY_TOKENS = new Set(['nofollow', 'ugc', 'sponsored', 'noreferrer'])
 
 /**
- * Removes nofollow/ugc/sponsored from a rel value so the link passes equity.
- * Returns undefined when nothing is left.
+ * Removes nofollow/ugc/sponsored/noreferrer from a rel value so the link
+ * passes equity and shows up as referral traffic. Returns undefined when
+ * nothing is left.
  */
 export function makeRelDofollow(rel: string | undefined): string | undefined {
   if (!rel) return undefined

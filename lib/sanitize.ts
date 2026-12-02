@@ -50,7 +50,8 @@ export function sanitizeHtml(html: string | null | undefined): string {
     allowedSchemesByTag: {
       img: ["https", "http"],
     },
-    // Press release links are dofollow: strip nofollow/ugc/sponsored.
+    // Press release links are dofollow and keep the referrer:
+    // strip nofollow/ugc/sponsored/noreferrer.
     transformTags: {
       a: (tagName, attribs) => {
         const { rel, ...rest } = attribs
