@@ -2,7 +2,7 @@ import { Resend } from "resend"
 
 const apiKey = process.env.RESEND_API_KEY
 const FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL || "News Today <noreply@newstoday.com.au>"
+  process.env.RESEND_FROM_EMAIL || "News Today <noreply@newstoday.au>"
 
 const resend = apiKey ? new Resend(apiKey) : null
 

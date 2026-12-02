@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us - Get in Touch with News Today",
     description: "Have questions about our press release distribution service? Contact News Today for support, media inquiries, or to learn more about getting your news published across Australia.",
-    url: 'https://newstoday.com.au/contact',
+    url: 'https://newstoday.au/contact',
     type: 'website',
     images: [
       {
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     images: ['/og-contact.jpg'],
   },
   alternates: {
-    canonical: 'https://newstoday.com.au/contact',
+    canonical: 'https://newstoday.au/contact',
   },
 }
 

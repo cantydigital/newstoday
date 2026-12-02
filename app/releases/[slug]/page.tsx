@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PressReleasePageProps): Promi
     openGraph: {
       title: release.title,
       description: description,
-      url: `https://newstoday.com.au/releases/${release.slug}`,
+      url: `https://newstoday.au/releases/${release.slug}`,
       siteName: 'News Today',
       images: release.imageUrl ? [
         {
@@ -80,7 +80,7 @@ export async function generateMetadata({ params }: PressReleasePageProps): Promi
       creator: '@newstoday_au',
     },
     alternates: {
-      canonical: `https://newstoday.com.au/releases/${release.slug}`,
+      canonical: `https://newstoday.au/releases/${release.slug}`,
     },
     robots: {
       index: true,

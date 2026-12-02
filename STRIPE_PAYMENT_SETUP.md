@@ -57,10 +57,10 @@ STRIPE_WEBHOOK_SECRET=whsec_...
 
 # Resend
 RESEND_API_KEY=re_...
-RESEND_FROM_EMAIL=News Today <noreply@newstoday.com.au>
+RESEND_FROM_EMAIL=News Today <noreply@newstoday.au>
 
 # Used to construct live URLs in the publish email
-NEXT_PUBLIC_SITE_URL=https://newstoday.com.au
+NEXT_PUBLIC_SITE_URL=https://newstoday.au
 ```
 
 ## 3. Stripe — Payment Links + webhook
@@ -110,7 +110,7 @@ test mode is not enabled — these are live keys).
 
 1. Create an account at https://resend.com.
 2. Verify the sending domain that matches `RESEND_FROM_EMAIL`
-   (`newstoday.com.au`). Until DNS is verified Resend will only allow
+   (`newstoday.au`). Until DNS is verified Resend will only allow
    sending to the verified-account email address.
 3. Copy the API key into `RESEND_API_KEY`.
 

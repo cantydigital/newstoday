@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us - News Today's Mission & Vision",
     description: "Learn about News Today's mission to democratize media access for Australian businesses. Discover our story, values, and commitment to helping businesses get the media coverage they deserve.",
-    url: 'https://newstoday.com.au/about',
+    url: 'https://newstoday.au/about',
     type: 'website',
     images: [
       {
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     images: ['/og-about.jpg'],
   },
   alternates: {
-    canonical: 'https://newstoday.com.au/about',
+    canonical: 'https://newstoday.au/about',
   },
 }
 

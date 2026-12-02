@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "All Press Releases - Latest News from Australian Businesses",
     description: "Browse all published press releases from businesses, organizations, and agencies across Australia. Stay updated with the latest news, announcements, and industry updates.",
-    url: 'https://newstoday.com.au/releases',
+    url: 'https://newstoday.au/releases',
     type: 'website',
     images: [
       {
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     images: ['/og-releases.jpg'],
   },
   alternates: {
-    canonical: 'https://newstoday.com.au/releases',
+    canonical: 'https://newstoday.au/releases',
   },
 }
 

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "News Today - Australia's Leading Press Release Distribution Service",
     description: "Get your press releases published across Australia's top media outlets. Fast, reliable, and affordable press release distribution service with guaranteed media coverage.",
-    url: 'https://newstoday.com.au',
+    url: 'https://newstoday.au',
     type: 'website',
     images: [
       {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     images: ['/og-home.jpg'],
   },
   alternates: {
-    canonical: 'https://newstoday.com.au',
+    canonical: 'https://newstoday.au',
   },
 }
 

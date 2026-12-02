@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pricing Plans - Affordable Press Release Distribution | News Today",
     description: "Choose from our flexible pricing plans for press release distribution across Australia. Transparent pricing, no hidden fees, and guaranteed media coverage starting from just $99.",
-    url: 'https://newstoday.com.au/pricing',
+    url: 'https://newstoday.au/pricing',
     type: 'website',
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     images: ['/og-pricing.jpg'],
   },
   alternates: {
-    canonical: 'https://newstoday.com.au/pricing',
+    canonical: 'https://newstoday.au/pricing',
   },
 }
 

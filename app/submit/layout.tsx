@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Submit Your Press Release - Get Published on News Today",
     description: "Submit your press release to News Today and get published across Australia's media network. Fast, easy, and professional press release submission service.",
-    url: 'https://newstoday.com.au/submit',
+    url: 'https://newstoday.au/submit',
     type: 'website',
     images: [
       {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     images: ['/og-submit.jpg'],
   },
   alternates: {
-    canonical: 'https://newstoday.com.au/submit',
+    canonical: 'https://newstoday.au/submit',
   },
   robots: {
     index: true,

@@ -112,9 +112,7 @@ export async function approveAndNotifyAction(
 
   const supabase = assertSupabaseAdmin()
 
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-    "https://newstoday.com.au"
+  const siteUrl = "https://newstoday.au"
 
   // Approve (publish) + return the row so we have what we need for the email.
   const { data, error } = await supabase
