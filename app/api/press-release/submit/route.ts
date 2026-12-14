@@ -4,6 +4,7 @@ import { consumeOneCredit } from "@/lib/credits"
 import { generateUniqueSlug } from "@/lib/slug-utils"
 import { sanitizeHtml, validateImageUrl } from "@/lib/sanitize"
 import { verifyRecaptcha } from "@/lib/recaptcha"
+import { buildSinglePaymentUrl } from "@/lib/stripe"
 import { sendNewPressReleaseNotification } from "@/lib/email"
 import type { PressReleaseFormData } from "@/types/press-release"
 
@@ -109,7 +110,9 @@ export async function POST(req: NextRequest) {
   }
 
   // Try to consume a credit for this email. The submission is saved either way.
-  const creditEmail = body.purchaseEmail?.trim()
+  // Fall back to the contact email when no separate purchase email was given.
+  const creditEmail =
+    body.purchaseEmail?.trim() || body.contactEmail?.trim() || undefined
   let paid = false
   try {
     if (creditEmail) {
@@ -149,5 +152,10 @@ export async function POST(req: NextRequest) {
     success: true,
     id: inserted.id,
     payment_received: paid,
+    // Unpaid submissions are sent to Stripe; the webhook marks this release
+    // paid via client_reference_id once checkout completes.
+    payment_url: paid
+      ? null
+      : buildSinglePaymentUrl({ pressReleaseId: inserted.id, email: creditEmail }),
   })
 }

@@ -4,12 +4,10 @@ import { Badge } from "@/components/ui/badge"
 import { Check } from "lucide-react"
 import Link from "next/link"
 
-const SINGLE_LINK =
-  process.env.NEXT_PUBLIC_STRIPE_SINGLE_PAYMENT_LINK ||
-  "https://buy.stripe.com/4gMcN5fhpaxPgBWbQzao80U"
-const BUNDLE_LINK =
-  process.env.NEXT_PUBLIC_STRIPE_BUNDLE_PAYMENT_LINK ||
-  "https://buy.stripe.com/14A14n8T121j1H24o7ao80V"
+// Payment Links come only from env. If one is missing, its Buy button is
+// shown disabled rather than pointing at a link the webhook may not know.
+const SINGLE_LINK = process.env.NEXT_PUBLIC_STRIPE_SINGLE_PAYMENT_LINK
+const BUNDLE_LINK = process.env.NEXT_PUBLIC_STRIPE_BUNDLE_PAYMENT_LINK
 
 const plans = [
   {
@@ -90,15 +88,21 @@ export default function PricingPlans() {
                     </li>
                   ))}
                 </ul>
-                <Button
-                  className="w-full"
-                  variant={plan.buttonVariant}
-                  asChild
-                >
-                  <a href={plan.href} target="_blank" rel="noopener noreferrer">
-                    {plan.buttonText}
-                  </a>
-                </Button>
+                {plan.href ? (
+                  <Button
+                    className="w-full"
+                    variant={plan.buttonVariant}
+                    asChild
+                  >
+                    <a href={plan.href} target="_blank" rel="noopener noreferrer">
+                      {plan.buttonText}
+                    </a>
+                  </Button>
+                ) : (
+                  <Button className="w-full" variant={plan.buttonVariant} disabled>
+                    Checkout unavailable
+                  </Button>
+                )}
                 <p className="text-xs text-muted-foreground text-center">
                   Secure checkout via Stripe. Credits are linked to the email
                   you use at checkout.
@@ -110,9 +114,16 @@ export default function PricingPlans() {
 
         <div className="text-center mt-12 space-y-4">
           <p className="text-sm text-muted-foreground">
-            After payment, head to <Link href="/submit" className="underline">our submission form</Link>{" "}
+            <strong>Only need one release?</strong> Just{" "}
+            <Link href="/submit" className="underline">submit it</Link> and pay
+            $39 at checkout. No need to buy a credit first.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            <strong>Already bought credits?</strong> Head to{" "}
+            <Link href="/submit" className="underline">our submission form</Link>{" "}
             and use the same email address you paid with. Your credit will be
-            applied automatically.
+            applied automatically. Paid with a different email? Enter it in the
+            Purchase Email field, or on the payment step after you submit.
           </p>
           <p className="text-sm text-muted-foreground">
             <strong>Need a custom enterprise package?</strong>{" "}

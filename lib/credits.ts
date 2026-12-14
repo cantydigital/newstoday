@@ -95,6 +95,55 @@ export async function consumeOneCredit(params: {
   return { paid: Boolean(data) }
 }
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export type ApplyCreditResult =
+  | "applied"
+  | "already_paid"
+  | "no_credit"
+  | "not_found"
+
+/**
+ * Spend one credit from `email` on an existing, unpaid press release and mark
+ * it paid. Used by the Stripe webhook (after a checkout started from the
+ * submit form) and by the submit form's "already paid with another email"
+ * step. Safe to call repeatedly: a release that is already paid is left alone.
+ */
+export async function applyCreditToPressRelease(params: {
+  pressReleaseId: string
+  email: string
+}): Promise<ApplyCreditResult> {
+  if (!UUID_RE.test(params.pressReleaseId)) return "not_found"
+
+  const supabase = assertSupabaseAdmin()
+  const { data: release, error } = await supabase
+    .from("press_releases")
+    .select("id, status, payment_received")
+    .eq("id", params.pressReleaseId)
+    .maybeSingle()
+
+  if (error) throw new Error(`Failed to load press release: ${error.message}`)
+  if (!release) return "not_found"
+  if (release.payment_received) return "already_paid"
+
+  const { paid } = await consumeOneCredit({
+    email: params.email,
+    pressReleaseId: release.id,
+  })
+  if (!paid) return "no_credit"
+
+  const { error: updateErr } = await supabase
+    .from("press_releases")
+    .update({ payment_received: true, purchase_email: norm(params.email) })
+    .eq("id", release.id)
+  if (updateErr) {
+    throw new Error(`Failed to mark press release paid: ${updateErr.message}`)
+  }
+
+  return "applied"
+}
+
 /** List all known users (most recent first). */
 export async function listPrUsers(): Promise<PrUser[]> {
   const supabase = assertSupabaseAdmin()

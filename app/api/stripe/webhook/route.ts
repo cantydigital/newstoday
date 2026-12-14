@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import type Stripe from "stripe"
 import { assertStripe, creditsForCheckoutSession } from "@/lib/stripe"
-import { grantStripeCredits } from "@/lib/credits"
+import { grantStripeCredits, applyCreditToPressRelease } from "@/lib/credits"
 
 // Stripe webhooks must read the raw request body to verify the signature.
 // Force this route onto the Node runtime (Buffer / crypto) and disable any
@@ -105,8 +105,24 @@ export async function POST(req: NextRequest) {
           },
         })
 
+        // If checkout was started from the submit form, spend one of the new
+        // credits on that press release. Runs on duplicate deliveries too, so
+        // a retry can finish a previously failed step; it is a no-op once the
+        // release is already marked paid.
+        const applied = session.client_reference_id
+          ? await applyCreditToPressRelease({
+              pressReleaseId: session.client_reference_id,
+              email,
+            })
+          : null
+        const appliedTo = applied === "applied" ? session.client_reference_id : null
+
         if (result.alreadyProcessed) {
-          return NextResponse.json({ received: true, duplicate: true })
+          return NextResponse.json({
+            received: true,
+            duplicate: true,
+            applied_to: appliedTo,
+          })
         }
 
         return NextResponse.json({
@@ -114,6 +130,7 @@ export async function POST(req: NextRequest) {
           credits_granted: credits,
           new_balance: result.newBalance,
           email,
+          applied_to: appliedTo,
         })
       }
 

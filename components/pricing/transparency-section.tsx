@@ -13,7 +13,7 @@ export default function TransparencySection() {
               <BarChart3 className="h-8 w-8 text-primary mx-auto mb-3" />
               <h3 className="font-semibold text-foreground mb-2">Flexible Payment</h3>
               <p className="text-sm text-muted-foreground">
-                Pay per submission or subscribe monthly
+                Pay per release, or save with a 10-release bundle
               </p>
             </div>
             <div className="text-center">

@@ -35,6 +35,30 @@ export const PAYMENT_LINK_CREDITS: Record<string, number> = {
   "14A5kD8Cc0nea68f7y5sA04": 10,
 }
 
+const SINGLE_PAYMENT_LINK = process.env.NEXT_PUBLIC_STRIPE_SINGLE_PAYMENT_LINK
+
+/**
+ * Build the single-release Payment Link URL for a specific submission.
+ * `client_reference_id` comes back on the checkout session so the webhook can
+ * mark that exact press release as paid; `prefilled_email` makes Stripe use
+ * the same email the credit is tracked under.
+ *
+ * Returns null if NEXT_PUBLIC_STRIPE_SINGLE_PAYMENT_LINK is not set.
+ */
+export function buildSinglePaymentUrl(params: {
+  pressReleaseId: string
+  email?: string | null
+}): string | null {
+  if (!SINGLE_PAYMENT_LINK) {
+    console.error("[stripe] NEXT_PUBLIC_STRIPE_SINGLE_PAYMENT_LINK is not set")
+    return null
+  }
+  const url = new URL(SINGLE_PAYMENT_LINK)
+  url.searchParams.set("client_reference_id", params.pressReleaseId)
+  if (params.email) url.searchParams.set("prefilled_email", params.email)
+  return url.toString()
+}
+
 /**
  * Resolve the credit amount for a given Stripe checkout session, by inspecting
  * its associated Payment Link. Returns 0 if we can't identify the link.
