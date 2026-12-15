@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { getPressReleases, getFeaturedPressReleases } from "@/lib/press-releases"
+import { getPressReleases } from "@/lib/press-releases"
 import type { PressRelease } from "@/types/press-release"
 import Header from "@/components/layout/header"
 import Footer from "@/components/layout/footer"
@@ -57,8 +57,10 @@ export default async function HomePage() {
   let recentReleases: PressRelease[] = []
 
   try {
-    featuredReleases = await getFeaturedPressReleases()
-    recentReleases = await getPressReleases(6)
+    // Top section shows the 3 newest releases; "Recent" shows the next 6 so nothing repeats.
+    const latest = await getPressReleases(9)
+    featuredReleases = latest.slice(0, 3)
+    recentReleases = latest.slice(3)
   } catch (error) {
     console.error("[v0] Error fetching press releases:", error)
   }
