@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="py-12 border-t border-border bg-muted/30">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+        <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Newspaper className="h-5 w-5 text-primary" />
@@ -75,6 +75,42 @@ export default function Footer() {
                 <Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Privacy Policy
                 </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-foreground mb-3">Our Partners</h4>
+            <ul className="space-y-2">
+              <li>
+                <a
+                  href="https://hypewire.com.au/"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Hypewire
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://pitchitout.com.au/"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Pitch It Out
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://australiannewsdaily.com/"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Australian News Daily
+                </a>
               </li>
             </ul>
           </div>
